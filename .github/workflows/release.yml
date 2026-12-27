@@ -22,12 +22,12 @@ jobs:
           java-version: 21
       - name: Test and build
         run: |
-          node --test rolecad-erlc/verify.mjs
+          node --test rolecad-erlc/verify.mjs rolecad-ragemp/verify.mjs
           sh rolecad-minecraft/build.sh
       - name: Pack each resource in its own folder
         run: |
           mkdir -p "$RUNNER_TEMP/packages"
-          for game in erlc redm beammp gmod reforger mta minecraft zomboid; do
+          for game in erlc redm beammp gmod reforger mta minecraft zomboid ragemp; do
             folder="rolecad-$game"
             grep -qF "$GITHUB_REF_NAME/$folder.zip" README.md
             test -f "$folder/LICENSE"
@@ -43,5 +43,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" --verify-tag --title "RoleCAD game resources $GITHUB_REF_NAME" \
-            --notes "Eight independent beta packages. Choose your game's ZIP below. Minecraft includes the compiled JAR. Arma Reforger requires Workbench integration. Read the included guide and run a private drill before use. In-game verification is pending." \
+            --notes "Nine independent beta packages. RAGE:MP is a legacy adapter for existing installations only. Choose your game's ZIP below. Minecraft includes the compiled JAR. Arma Reforger requires Workbench integration. Read the included guide and run a private drill before use. In-game verification is pending." \
             "$RUNNER_TEMP/packages/"*.zip "$RUNNER_TEMP/packages/SHA256SUMS"

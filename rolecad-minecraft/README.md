@@ -5,7 +5,7 @@ A server plugin for [RoleCAD dispatch](https://rolecad.app/games/minecraft) targ
 ## Install
 
 1. Create a Minecraft community on [RoleCAD](https://rolecad.app/signup). Under Settings, create a dedicated server key and save it privately when shown. Set up a mechanic department if your community takes tow calls.
-2. Stop the Minecraft server. Copy only `rolecad-minecraft.jar` from the [release ZIP](https://github.com/RoleCAD/rolecad-resources/releases/download/v0.1.0/rolecad-minecraft.zip) into the server's `plugins/` directory.
+2. Stop the Minecraft server. Copy only `rolecad-minecraft.jar` from the [release ZIP](https://github.com/RoleCAD/rolecad-resources/releases/download/v0.2.0/rolecad-minecraft.zip) into the server's `plugins/` directory.
 3. Set `ROLECAD_KEY` in the server process environment using your hosting panel or service manager. Alternatively, start the server once to create `plugins/RoleCAD/config.yml`. With no key, the plugin disables itself. Stop the server, enter your key between the quotes after `server-key` in that private file, and restart. A nonempty environment variable takes precedence.
 4. Allow outbound HTTPS to `rolecad.app`. Look for `RoleCAD heartbeat accepted.` in the server console and check the online player count in Settings.
 5. On a private test server, join in game and run each command at least 30 seconds apart. Check the returned call number against Dispatch. A player with dispatch access should see the world name, XYZ block coordinates, message and caller.

@@ -4,6 +4,8 @@ Version 0.1.0 · Beta · GPL-3.0-only
 
 Bring 911 calls from **Emergency Response: Liberty County** into [RoleCAD Dispatch](https://rolecad.app/games/erlc). Run this third-party bridge on a computer you control, outside Roblox. The bridge only reads the ER:LC API. Dispatchers assign units and close calls in the browser. There is no client mod, in-game tablet or command sent back to Roblox.
 
+[Feature list and data access](application.md) · [Privacy](https://rolecad.app/privacy) · [Terms](https://rolecad.app/terms)
+
 ## Before installing
 
 - You own a private ER:LC server with the [paid API server pack](https://apidocs.erlc.gg/). Use **one running instance for one private server**, on your own host with a dedicated IP and a working clock. Use a separate directory for each installation.
