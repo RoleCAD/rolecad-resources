@@ -1,0 +1,23 @@
+name: RoleCAD
+version: '0.1.0'
+main: app.rolecad.minecraft.RoleCAD
+api-version: '1.21.4'
+author: RoleCAD
+website: https://rolecad.app/games/minecraft
+description: Send emergency and tow calls to RoleCAD dispatch.
+commands:
+  cad911:
+    description: Send an emergency call to police, EMS and fire.
+    permission: rolecad.emergency
+    usage: /cad911 <details>
+  cadtow:
+    description: Request a tow from the mechanic department.
+    permission: rolecad.tow
+    usage: /cadtow <details>
+permissions:
+  rolecad.emergency:
+    description: Allow in-game emergency calls.
+    default: true
+  rolecad.tow:
+    description: Allow in-game tow requests.
+    default: true

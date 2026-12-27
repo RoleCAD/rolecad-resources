@@ -1,0 +1,8 @@
+<meta>
+    <info author="RoleCAD" name="rolecad-mta" version="0.1.0" type="script" description="Dispatch calls and duty tracking for MTA:SA" />
+    <script src="protocol.lua" type="server" />
+    <script src="server.lua" type="server" />
+    <aclrequest>
+        <right name="function.fetchRemote" access="true" />
+    </aclrequest>
+</meta>

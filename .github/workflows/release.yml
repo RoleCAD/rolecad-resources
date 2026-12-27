@@ -1,0 +1,47 @@
+name: Release game resources
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Test and build
+        run: |
+          node --test rolecad-erlc/verify.mjs
+          sh rolecad-minecraft/build.sh
+      - name: Pack each resource in its own folder
+        run: |
+          mkdir -p "$RUNNER_TEMP/packages"
+          for game in erlc redm beammp gmod reforger mta minecraft zomboid; do
+            folder="rolecad-$game"
+            grep -qF "$GITHUB_REF_NAME/$folder.zip" README.md
+            test -f "$folder/LICENSE"
+            test -f "$folder/README.md"
+            zip -qrX "$RUNNER_TEMP/packages/$folder.zip" "$folder" -x '*/.*'
+            unzip -tq "$RUNNER_TEMP/packages/$folder.zip"
+          done
+          cd "$RUNNER_TEMP/packages"
+          unzip -tq rolecad-minecraft.zip rolecad-minecraft/rolecad-minecraft.jar
+          sha256sum ./*.zip > SHA256SUMS
+      - name: Publish downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "RoleCAD game resources $GITHUB_REF_NAME" \
+            --notes "Eight independent beta packages. Choose your game's ZIP below. Minecraft includes the compiled JAR. Arma Reforger requires Workbench integration. Read the included guide and run a private drill before use. In-game verification is pending." \
+            "$RUNNER_TEMP/packages/"*.zip "$RUNNER_TEMP/packages/SHA256SUMS"
